@@ -1,0 +1,18 @@
+/* 職ブレ-Business-：選択中メニューの状態表示
+   非選択項目の既存デザインは維持し、選択中だけ暗いネイビーに切り替える。 */
+.sidebar .side-link.active,
+.sidebar .side-link[aria-current="page"] {
+  background: linear-gradient(145deg, #103247 0%, #102b43 100%) !important;
+  color: #55e8f5 !important;
+  border: 1px solid rgba(80, 229, 255, .10) !important;
+  box-shadow: inset 0 0 0 1px rgba(80, 229, 255, .035) !important;
+  transform: none !important;
+}
+.sidebar .side-link.active span,
+.sidebar .side-link[aria-current="page"] span {
+  color: #55e8f5 !important;
+}
+.sidebar .side-link:not(.active):not([aria-current="page"]):hover {
+  background: rgba(36, 76, 105, .72) !important;
+  color: #e9f8ff !important;
+}
