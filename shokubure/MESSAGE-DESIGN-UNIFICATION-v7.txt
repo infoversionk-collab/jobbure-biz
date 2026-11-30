@@ -1,0 +1,19 @@
+職ブレ-Business- メッセージ画面デザイン統一 v7
+
+変更内容
+1. messages.html の app-topbar を求人一覧画面と同じ91pxヘッダーに統一。
+2. メッセージ画面に重複していた左右28pxの内側余白を削除し、app-main共通の左右余白だけを使用。
+3. 「トーク・メッセージ」見出しを求人一覧画面の app-welcome と同系統の背景・枠線・角丸・余白に統一。
+4. PC・タブレット・スマートフォンで二重余白が発生しないようレスポンシブ指定を調整。
+5. messaging.css のキャッシュバージョンを v7 に更新。
+
+変更ファイル
+- shokubure/messages.html
+- shokubure/assets/css/messaging.css
+
+GAS変更：なし
+既存のメッセージAPI・送受信ロジック：変更なし
+
+導入
+GitHubリポジトリの既存ファイルを、ZIP内の同じパスのファイルで上書きしてください。
+GitHub Pages反映後、ブラウザで Command + Shift + R を実行してください。
