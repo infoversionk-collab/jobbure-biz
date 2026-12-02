@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
       field.placeholder="例：ご契約いただいたお手数料にてご請求させていただきます。";
     }else{
       guidance.textContent="BPOの場合：紹介料単価（卸単価）をご記入ください。例：給与を時給1,600円で設定している場合、最低賃金以上で設定してください。紹介単価が1,700円の場合、時給100円が紹介料となります。";
-      field.placeholder="例：紹介料単価（卸単価）1,700円／時";
+      field.placeholder="その他、補足情報やご質問がございましたらご記入ください。";
     }
   }
   function fillOwnJobForm(j={}){
