@@ -1,0 +1,253 @@
+/* SHOKUBURE GLOBAL TURQUOISE-BLUE THEME
+   Purple/indigo UI accents are unified to turquoise. Dark navy surfaces and
+   semantic success/warning/error colors are intentionally preserved. */
+:root{
+  --cy-indigo:#06B6D4 !important;
+  --cy-purple:#14B8A6 !important;
+  --cy-gradient:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  --cy-glow:0 0 20px rgba(6,182,212,.30) !important;
+  --brand-primary:#06B6D4 !important;
+  --brand-secondary:#0D9488 !important;
+  --accent:#06B6D4 !important;
+  --primary:#06B6D4 !important;
+}
+button:not(.button-danger):not(.btn-danger):not([data-variant="danger"]),
+.btn:not(.btn-danger):not(.button-danger),
+.button:not(.button-danger),
+a.btn,a.button,a[class*="btn-"],a[class*="button-"],
+input[type="submit"],input[type="button"],
+.nav-login,.login-button,.primary-button,.primary-btn,
+.btn-primary,.button-primary,.btn-main,.cta-button,
+.candidate-btn,.candidate-button,.auth-submit,
+.landing-page .btn-primary,.landing-page .btn-jobs,
+.admin-action-button,.action-primary,.save-button,
+button[type="submit"]{
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  background-image:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border-color:rgba(45,212,191,.65) !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.22) !important;
+}
+button:not(.button-danger):not(.btn-danger):hover,
+.btn:not(.btn-danger):hover,.button:not(.button-danger):hover,
+a.btn:hover,a.button:hover,a[class*="btn-"]:hover,
+a[class*="button-"]:hover,.nav-login:hover,
+.btn-primary:hover,.button-primary:hover,.primary-button:hover{
+  border-color:#5EEAD4 !important;
+  box-shadow:0 0 20px rgba(6,182,212,.35) !important;
+}
+.side-link.active,.admin-nav .side-link.active,
+.candidate-nav button.active,.candidate-nav a.active,
+.nav-link.active,.tab.active,[aria-current="page"]{
+  background:rgba(6,182,212,.14) !important;
+  border-color:#06B6D4 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 14px rgba(6,182,212,.18) !important;
+}
+a,.link,.text-accent,.accent,.gradient-text,
+.candidate-nav a,.job-link,.icon-accent{
+  --link-accent:#06B6D4;
+}
+a:hover,.link:hover{color:#67E8F9 !important}
+.brand-icon,.brand-mark,.candidate-brand-mark,.auth-card-mark{
+  background:linear-gradient(135deg,#06B6D4,#0D9488) !important;
+  border-color:rgba(45,212,191,.55) !important;
+}
+.badge-primary,.tag-primary,.chip-primary,
+.pill-primary,.filter-chip.active,.category-chip.active{
+  color:#CFFAFE !important;
+  background:rgba(6,182,212,.16) !important;
+  border-color:rgba(45,212,191,.48) !important;
+}
+input:focus,select:focus,textarea:focus,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  border-color:#06B6D4 !important;
+  box-shadow:0 0 0 3px rgba(6,182,212,.16) !important;
+}
+:focus-visible{outline-color:#06B6D4 !important}
+.progress-bar,.loading-bar,.progress-fill{
+  background:linear-gradient(90deg,#06B6D4,#0D9488) !important;
+}
+
+
+/* Corporate messaging page: match the primary corporate workspace navigation. */
+.messaging-page .messaging-sidebar .side-link{
+  display:flex !important;align-items:center !important;gap:12px !important;
+  min-height:62px !important;padding:14px 18px !important;margin:5px 0 !important;
+  color:#FFFFFF !important;
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border:1px solid rgba(45,212,191,.65) !important;border-radius:11px !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.18) !important;
+  font-weight:750 !important;text-decoration:none !important;
+}
+.messaging-page .messaging-sidebar .side-link:hover,
+.messaging-page .messaging-sidebar .side-link.active{
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border-color:#5EEAD4 !important;
+  box-shadow:0 0 20px rgba(6,182,212,.30) !important;
+}
+.messaging-page .messaging-sidebar .sidebar-label{
+  margin:26px 14px 14px !important;letter-spacing:.22em !important;
+}
+.messaging-page .messenger-shell{
+  width:auto !important;max-width:none !important;
+  margin:0 40px 48px 306px !important;
+  padding:0 !important;
+}
+.messaging-page .messenger-topbar{
+  min-height:96px !important;
+  display:flex !important;align-items:center !important;
+  justify-content:flex-start !important;gap:18px !important;
+  padding:18px 0 20px !important;margin:0 0 22px !important;
+  border-bottom:1px solid rgba(0,240,255,.22) !important;
+  background:rgba(15,23,42,.96) !important;
+  box-shadow:0 6px 24px rgba(0,0,0,.22) !important;
+}
+.messaging-page .messenger-topbar h1{margin:4px 0 5px !important}
+.messaging-page .messenger-topbar .button-secondary{
+  margin-left:auto !important;
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border:1px solid rgba(45,212,191,.65) !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.18) !important;
+}
+.messaging-page .messenger-layout{min-height:650px !important}
+.messaging-page .thread-panel,.messaging-page .conversation-panel{
+  background:rgba(15,23,42,.97) !important;
+  border:1px solid rgba(0,240,255,.25) !important;
+  border-radius:15px !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.28) !important;
+}
+.messaging-page .thread-heading,.messaging-page .conversation-heading{
+  border-color:rgba(0,240,255,.18) !important;
+}
+.messaging-page .thread-item.is-active{
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border-color:#5EEAD4 !important;
+}
+.messaging-page .composer button,
+.messaging-page #refreshRooms{
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border-color:rgba(45,212,191,.65) !important;
+}
+@media(max-width:760px){
+  .messaging-page .messenger-shell{
+    width:auto !important;margin:0 14px 28px !important;padding-top:62px !important;
+  }
+  .messaging-page .messenger-topbar{
+    align-items:flex-start !important;padding:14px 0 18px !important;
+  }
+  .messaging-page .messaging-menu-toggle,
+  .messaging-page .app-menu-toggle{
+    display:inline-flex !important;position:fixed !important;top:14px !important;left:14px !important;
+    z-index:1002 !important;
+  }
+}
+
+/* The message entry in the corporate app is an anchor, so style it like the other menu buttons. */
+.app-page:not(.messaging-page) .sidebar a.side-link[href="messages.html"]{
+  display:flex !important;align-items:center !important;gap:12px !important;
+  min-height:62px !important;padding:14px 18px !important;margin:5px 0 !important;
+  color:#FFFFFF !important;
+  background:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border:1px solid rgba(45,212,191,.65) !important;border-radius:11px !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.18) !important;font-weight:750 !important;
+}
+
+
+/* FINAL OVERRIDE — make every corporate messaging action match the main workspace buttons. */
+body.messaging-page #messagingSidebar a.side-link,
+body.messaging-page #messagingSidebar a.side-link:link,
+body.messaging-page #messagingSidebar a.side-link:visited{
+  display:flex !important;
+  width:calc(100% - 0px) !important;
+  min-height:62px !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  margin:5px 0 !important;
+  padding:14px 18px !important;
+  color:#FFFFFF !important;
+  background-color:#0D9488 !important;
+  background-image:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border:1px solid rgba(45,212,191,.65) !important;
+  border-radius:11px !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.18) !important;
+  text-decoration:none !important;
+  font-size:14px !important;
+  font-weight:750 !important;
+  line-height:1.4 !important;
+  opacity:1 !important;
+}
+body.messaging-page #messagingSidebar a.side-link:hover,
+body.messaging-page #messagingSidebar a.side-link.active,
+body.messaging-page #messagingSidebar a.side-link[aria-current="page"]{
+  color:#FFFFFF !important;
+  background-image:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border-color:#5EEAD4 !important;
+  box-shadow:0 0 20px rgba(6,182,212,.30) !important;
+}
+body.messaging-page .messenger-shell .messenger-topbar .button,
+body.messaging-page .messenger-shell .messenger-topbar .button-secondary,
+body.messaging-page #refreshRooms,
+body.messaging-page #sendButton,
+body.messaging-page .composer button,
+body.messaging-page button.mobile-back{
+  min-height:44px !important;
+  padding:11px 18px !important;
+  border-radius:10px !important;
+  color:#FFFFFF !important;
+  background-color:#0D9488 !important;
+  background-image:linear-gradient(110deg,#06B6D4 0%,#0D9488 100%) !important;
+  border:1px solid rgba(45,212,191,.65) !important;
+  box-shadow:0 6px 18px rgba(6,182,212,.18) !important;
+  font-size:14px !important;
+  font-weight:750 !important;
+  line-height:1.4 !important;
+}
+body.messaging-page .messenger-shell .messenger-topbar .button:hover,
+body.messaging-page #refreshRooms:hover,
+body.messaging-page #sendButton:hover,
+body.messaging-page .composer button:hover{
+  border-color:#5EEAD4 !important;
+  box-shadow:0 0 20px rgba(6,182,212,.30) !important;
+}
+body.messaging-page #sendButton:disabled{
+  opacity:.55 !important;
+  cursor:not-allowed !important;
+}
+
+
+/* Company-owned job downloads */
+.own-job-actions{
+  display:flex !important;flex-wrap:wrap !important;gap:9px !important;
+  align-items:center !important;margin-top:14px !important;
+}
+.own-job-actions button{
+  min-height:42px !important;padding:10px 15px !important;
+  border-radius:10px !important;font-weight:750 !important;
+}
+.own-job-actions [data-download-own-pdf]{
+  color:#fff !important;background:linear-gradient(110deg,#06B6D4,#0D9488) !important;
+  border:1px solid rgba(45,212,191,.65) !important;
+}
+.own-job-actions [data-download-own-txt]{
+  color:#CFFAFE !important;background:rgba(6,182,212,.12) !important;
+  border:1px solid rgba(45,212,191,.48) !important;
+}
+@media(max-width:600px){
+  .own-job-actions button{flex:1 1 100% !important;min-height:46px !important}
+}
+
+.own-job-download-modal .detail-note{line-height:1.7}
+#own-job-download-amount-box input{width:100%;min-height:48px}
+#own-job-download-amount-box[hidden]{display:none!important}
+
+/* Job sorting and distance controls */
+.job-sort-tools{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.4fr) auto;gap:10px;align-items:end;margin-top:4px}
+.job-sort-tools label,.search-panel label{display:flex;flex-direction:column;gap:7px}
+.job-sort-tools input,.job-sort-tools select,.job-sort-tools button{min-height:44px}
+.sort-help{grid-column:1/-1;margin:0;color:#9fb2c5;font-size:12px;line-height:1.6}
+#candidate-sort-help{grid-column:1/-1}
+@media(max-width:760px){
+ .job-sort-tools{grid-template-columns:1fr}
+ .job-sort-tools button{width:100%}
+}
