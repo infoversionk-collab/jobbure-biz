@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08152d">
+  <title>求人を探す｜職ブレ</title>
+  <link rel="stylesheet" href="./candidate.css?v=20261203-job-sort-distance">
+<link rel="stylesheet" href="../assets/css/cyber-future-dark.css?v=20261203-cyber-refresh">
+<link rel="stylesheet" href="../assets/css/mobile-navigation.css?v=20261203-menu-v2">
+<link rel="stylesheet" href="../assets/css/turquoise-theme.css?v=20261203-job-sort-distance">
+</head>
+<body class="cosmos">
+
+  <aside class="candidate-sidebar" id="candidateSidebar">
+    <a class="candidate-brand" href="./candidate-index.html" aria-label="職ブレ 求職者ページ">
+      <span class="candidate-brand-mark">職</span>
+      <span class="candidate-brand-name">職ブレ<small>CAREER PORTAL</small></span>
+    </a>
+    <div class="candidate-sidebar-label">MY WORKSPACE</div>
+
+
+    <nav id="memberTabs" class="tabs candidate-nav" aria-label="求職者メニュー" hidden>
+      <button class="active" data-pane="jobsPane">求人を探す</button>
+      <button data-pane="applicationsPane">エントリー履歴</button>
+      <button data-pane="offersPane">オファー・スカウト</button>
+      <button data-pane="messagesPane">メッセージ・DM</button>
+      <button data-pane="favoritesPane">お気に入り</button>
+      <button data-pane="profilePane">アカウント管理</button>
+    </nav>
+
+    
+    <div class="candidate-sidebar-bottom">
+      <div class="candidate-member-row">
+        <div class="candidate-avatar">求</div>
+        <div class="candidate-member-details">
+          <span id="memberName" class="member-name" hidden></span>
+          <span id="candidateGuestLabel">求職者アカウント</span>
+          <small>MY ACCOUNT</small>
+        </div>
+      </div>
+      <div class="candidate-account-actions"><a id="loginLink" class="outline-btn" href="./candidate-login.html">ログイン・会員登録</a><button id="logout" class="outline-btn" hidden>ログアウト</button></div>
+    </div>
+  </aside>
+
+
+  <main class="page-shell candidate-main">
+    <header class="candidate-topbar">
+      <button class="candidate-menu-toggle" id="candidateMenuToggle" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
+      <div class="candidate-topbar-copy">
+        <p class="candidate-eyebrow">JOBSEEKER WORKSPACE</p>
+        <h1>職ブレ 求職者ページ</h1>
+        <p>求人を探して、自分に合う仕事を見つけましょう。</p>
+      </div>
+      <div class="candidate-topbar-status"><a class="candidate-home-link" href="../index.html">トップページに戻る ↗</a><i></i> CAREER PORTAL</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">FIND YOUR NEXT CAREER</p>
+      <h1>あなたらしい仕事と、<br><span class="gradient">出会おう。</span></h1>
+      <p>会員登録なしで求人を閲覧できます。気になる求人が見つかったら、会員登録してエントリー。</p>
+      <div class="hero-note"><span class="pulse"></span> 求人閲覧はログイン不要</div>
+    </section>
+<section id="jobsPane">
+      <div class="section-title"><div><p class="eyebrow">OPEN POSITIONS</p><h2>公開中の求人</h2></div><span class="public-label">GUEST OK</span></div>
+      <section class="search-panel">
+        <label>キーワード<input id="q" type="search" placeholder="職種・仕事内容など"></label>
+        <label>勤務地<input id="location" type="search" placeholder="例：東京都"></label>
+        <label>雇用形態<select id="employmentType"><option value="">すべて</option><option>正社員</option><option>契約社員</option><option>アルバイト</option><option>パート</option><option>業務委託</option></select></label>
+        <label>職種・カテゴリ<input id="jobCategory" type="search" placeholder="例：営業、事務、介護"></label>
+        <label>給与下限（円）<input id="salaryMin" type="number" min="0" step="10000" inputmode="numeric" placeholder="例：250000"></label>
+        <label>給与上限（円）<input id="salaryMax" type="number" min="0" step="10000" inputmode="numeric" placeholder="例：400000"></label>
+        <button id="searchButton" class="primary">求人を検索</button>
+        <label>並べ替え<select id="candidate-job-sort"><option value="newest">掲載が新しい順</option><option value="salaryHigh">給与が高い順</option><option value="salaryLow">給与が低い順</option><option value="nearest">希望勤務地から近い順</option></select></label>
+        <label>距離の基準地<input id="candidate-sort-origin" type="search" placeholder="例：東京都新宿区"></label>
+        <button type="button" class="secondary" id="candidate-use-current-location">現在地を使う</button>
+        <p class="sort-help" id="candidate-sort-help">距離順は希望勤務地を入力するか、現在地の利用を許可してください。</p>
+      </section>
+      <p id="jobStatus" class="status" role="status"></p>
+      <div id="jobs" class="job-grid"><div class="loading">公開中の求人を読み込んでいます…</div></div>
+    </section>
+
+    <section id="applicationsPane" class="content-panel" hidden><p class="eyebrow">APPLICATIONS</p><h2>エントリー履歴</h2><div id="applications"></div></section>
+    <section id="offersPane" class="content-panel" hidden><p class="eyebrow">OFFERS & SCOUTS</p><h2>オファー・スカウト</h2><div id="offers"></div></section>
+    <section id="messagesPane" class="content-panel" hidden>
+      <p class="eyebrow">PRIVATE MESSAGING</p><h2>メッセージ・DM</h2>
+      <p class="muted">応募またはオファー承諾後に開通した企業とのメッセージを確認できます。</p>
+      <div class="candidate-messenger">
+        <aside class="candidate-room-list"><div class="candidate-chat-head"><strong>トーク一覧</strong><button type="button" class="secondary" id="refreshDmRooms">更新</button></div><div id="candidateDmRooms"><div class="loading">読み込み中…</div></div></aside>
+        <section class="candidate-chat-panel">
+          <div class="candidate-chat-head"><strong id="candidateDmTitle">トークを選択してください</strong></div>
+          <div id="candidateDmMessages" class="candidate-dm-messages"><div class="empty">左のトーク一覧から選択してください。</div></div>
+          <form id="candidateDmSendForm" class="candidate-dm-send">
+            <textarea id="candidateDmText" maxlength="4000" required placeholder="メッセージを入力してください" disabled></textarea>
+            <button type="submit" class="primary" id="candidateDmSendButton" disabled>送信</button>
+          </form>
+          <p id="candidateDmStatus" class="status" role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="favoritesPane" class="content-panel" hidden><p class="eyebrow">SAVED JOBS</p><h2>お気に入り</h2><div id="favorites"></div></section>
+
+    <section id="profilePane" class="content-panel" hidden>
+      <p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>アカウント管理</h2>
+      <p class="muted">エントリーには履歴書・職務経歴書の両方の作成・保存が必要です。入力内容はいつでも更新できます。</p>
+      <section class="account-settings-card" id="candidateNoticeSettingsCard"><div class="account-settings-heading"><div><p class="eyebrow">EMAIL NOTIFICATIONS</p><h3>運営からのお知らせ</h3></div></div><p class="muted">新規案件など、職ブレ運営からのお知らせメールを受け取るか設定できます。</p><label class="checkline"><input type="checkbox" id="candidateNoticeOptIn"> 運営からのお知らせメールを受け取る</label><button type="button" class="primary" id="candidateNoticeSave">通知設定を保存</button><p id="candidateNoticeStatus" class="status" role="status"></p></section>
+<section class="account-settings-card">
+        <div class="account-settings-heading"><div><p class="eyebrow">LOGIN SECURITY</p><h3>ログインID・パスワード</h3></div><span class="account-security-chip">本人確認あり</span></div>
+        <p class="muted">ログインIDはメールアドレスです。変更する場合は新しいメールアドレスへ確認コードを送信します。パスワード変更には現在のパスワードが必要です。</p>
+        <form id="candidateAccountSettingsForm" class="account-settings-form">
+          <label>現在のログインID<input id="candidateCurrentEmail" type="email" readonly></label>
+          <label>変更後のログインID（メールアドレス）<input id="candidateNewEmail" type="email" autocomplete="email" placeholder="変更する場合のみ入力"></label>
+          <div class="account-code-row"><button type="button" class="secondary" id="candidateSendEmailCode">変更先へ確認コードを送信</button><span id="candidateEmailCodeStatus" class="status"></span></div>
+          <label>メール確認コード<input id="candidateEmailChangeCode" inputmode="numeric" maxlength="6" placeholder="6桁の確認コード"></label>
+          <div class="account-settings-divider"></div>
+          <label>現在のパスワード<input id="candidateCurrentPassword" type="password" autocomplete="current-password" required></label>
+          <label>新しいパスワード<input id="candidateNewPassword" type="password" autocomplete="new-password" minlength="12" placeholder="変更する場合のみ入力（12文字以上）"></label>
+          <label>新しいパスワード（確認）<input id="candidateNewPasswordConfirm" type="password" autocomplete="new-password" minlength="12" placeholder="新しいパスワードを再入力"></label>
+          <p id="candidateAccountSettingsStatus" class="status" role="status"></p>
+          <button type="submit" class="primary" id="candidateAccountSettingsSave">ログイン情報を更新</button>
+        </form>
+      </section>
+
+      <form id="profileForm" class="profile-form">
+        <div class="form-section">
+          <div class="section-heading"><span class="step">01</span><div><h3>基本情報</h3><p>連絡先と本人情報</p></div></div>
+          <div class="field-grid">
+            <label>氏名 <b class="required">必須</b><input name="name" required maxlength="80"></label>
+            <label>電話番号 <b class="required">必須</b><input name="phone" type="tel" required maxlength="40"></label>
+            <label>生年月日 <b class="required">必須</b><input name="birthDate" type="date" required></label>
+            <label>住所 <b class="required">必須</b><input name="address" required maxlength="200"></label>
+            <label class="wide">メールアドレス <input name="email" type="email" readonly></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-heading"><span class="step">02</span><div><h3>履歴書</h3><p>エントリー時に企業へ提出する履歴書情報</p></div></div>
+          <div class="document-import">
+            <p>履歴書のPDF・TXT・画像を読み込んで入力欄へ自動反映できます。</p>
+            <input id="importResumeFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" hidden>
+            <button type="button" class="secondary" id="importResumeButton">履歴書を読み込む（PDF・TXT・画像）</button>
+          </div>
+          <div class="field-grid">
+            <label>最終学歴 <b class="required">必須</b><input name="education" required placeholder="例：〇〇大学 経済学部 卒業"></label>
+            <label>卒業年月 <b class="required">必須</b><input name="graduation" required placeholder="例：2022年3月"></label>
+            <label class="wide">学歴（学校名・学部・在籍期間）<b class="required">必須</b><textarea name="educationDetail" required></textarea></label>
+            <label class="wide">資格・免許 <b class="required">必須</b><textarea name="qualifications" required placeholder="保有資格がない場合は「なし」と入力"></textarea></label>
+            <label class="wide">自己PR <b class="required">必須</b><textarea name="selfPr" required></textarea></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-heading"><span class="step">03</span><div><h3>職務経歴書</h3><p>これまでの職歴・担当業務・実績</p></div></div>
+          <div class="document-import">
+            <p>職務経歴書のPDF・TXT・画像を読み込んで入力欄へ自動反映できます。</p>
+            <input id="importWorkHistoryFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" hidden>
+            <button type="button" class="secondary" id="importWorkHistoryButton">職務経歴書を読み込む（PDF・TXT・画像）</button>
+          </div>
+          <div class="field-grid">
+            <label class="wide">職務要約 <b class="required">必須</b><textarea name="summary" required></textarea></label>
+            <label class="wide">職務経歴（会社名・在籍期間・雇用形態）<b class="required">必須</b><textarea name="experience" required></textarea></label>
+            <label class="wide">担当業務・役割 <b class="required">必須</b><textarea name="workDetails" required></textarea></label>
+            <label>実績・成果 <b class="required">必須</b><textarea name="achievements" required></textarea></label>
+            <label>スキル <b class="required">必須</b><textarea name="skills" required></textarea></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-heading"><span class="step">04</span><div><h3>オファー・スカウト設定</h3><p>企業からのオファーを受け取るか選択できます</p></div></div>
+          <label class="consent-box"><input type="checkbox" name="allowScouts"><span><strong>企業からのオファー・スカウトを受け取る</strong><small>チェックした場合のみ企業からのオファー・スカウト対象になります。未チェックの場合は届きません。</small></span></label>
+        </div>
+        <p id="profileImportStatus" class="status"></p>
+        <div class="form-actions"><button type="submit" class="primary" id="saveProfile">アカウント情報・書類を保存</button><span id="profileStatus" class="status"></span></div>
+      </form>
+    </section>
+    <footer class="page-footer"><a href="../index.html">トップページに戻る</a>　｜　© SHOKUBURE</footer>
+  </main>
+
+  <dialog id="jobDialog" class="job-dialog"><button id="closeDialog" class="dialog-close">閉じる ✕</button><div id="jobDetail"></div></dialog>
+  <script src="../assets/js/config.js"></script>
+  <script src="./candidate-config.js"></script>
+  <script src="./candidate.js?v=20261204-hiring-company-v1"></script>
+<script>
+(() => {
+  const sidebar = document.getElementById("candidateSidebar");
+  const toggle = document.getElementById("candidateMenuToggle");
+  if (!sidebar || !toggle) return;
+  const memberName = document.getElementById("memberName");
+  const guestLabel = document.getElementById("candidateGuestLabel");
+  const syncName = () => {
+    if (memberName && !memberName.hidden && memberName.textContent.trim()) {
+      guestLabel.textContent = memberName.textContent.trim();
+    }
+  };
+  if (memberName) {
+    new MutationObserver(syncName).observe(memberName, {attributes:true, childList:true, characterData:true, subtree:true});
+    syncName();
+  }
+})();
+</script>
+
+<script src="../assets/js/mobile-menu-controller.js?v=20261203-mobile-menu-v2"></script>
+</body>
+</html>
