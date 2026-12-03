@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08152d">
+  <title>メッセージ・DM｜職ブレ-Business-</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/shokubure-neon.css">
+  <link rel="stylesheet" href="assets/css/cosmos.css">
+  <link rel="stylesheet" href="assets/css/messaging.css">
+<link rel="stylesheet" href="assets/css/cyber-future-dark.css?v=20261203-cyber-refresh">
+<link rel="stylesheet" href="assets/css/mobile-navigation.css?v=20261203-mobile-nav">
+<link rel="stylesheet" href="assets/css/turquoise-theme.css?v=20261203-turquoise">
+</head>
+<body class="app-page messaging-page">
+  <aside class="sidebar messaging-sidebar" id="messagingSidebar" aria-label="法人メニュー">
+    <a class="brand" href="index.html"><span class="brand-mark">職</span><span class="brand-word">職ブレ<span class="brand-sub">MATCHING</span></span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <a class="side-link" href="app.html?workspace=all"><span>⌕</span> 求人一覧</a>
+    <a class="side-link" href="app.html?workspace=saved"><span>☆</span> 保存した求人</a>
+    <a class="side-link" href="app.html?workspace=own"><span>▣</span> 自社案件の作成・管理</a>
+    <a class="side-link" href="app.html?workspace=candidates"><span>♙</span> 求職者一覧</a>
+    <a class="side-link" href="app.html?workspace=registeredCandidates"><span>＋</span> 自社登録求職者</a>
+    <a class="side-link active" href="messages.html" aria-current="page"><span>✉</span> メッセージ</a>
+    <a class="side-link" href="app.html?workspace=accountSettings"><span>⚙</span> アカウント管理</a>
+    <div class="sidebar-bottom">
+      <div class="user-mini"><div class="user-avatar">B</div><div><b>法人ワークスペース</b><small>PARTNER ACCESS</small></div></div>
+      <button id="logout-button" class="logout-link" type="button">ログアウト ↗</button>
+    </div>
+  </aside>
+  <main class="app-main messenger-shell">
+    
+    <header class="app-topbar messenger-topbar">\n      <button type="button" class="menu-toggle app-menu-toggle" id="messagingSidebarToggle" aria-label="メニューを開く" aria-expanded="false">☰</button>
+      <div>
+        <div class="eyebrow">PRIVATE MESSAGING</div>
+        <h1>メッセージ・DM</h1>
+        <p>応募・スカウト承諾・法人間オファー後に開通した求職者とのメッセージを確認できます。</p>
+      </div>
+      <a class="button button-secondary" href="app.html">求人一覧へ戻る</a>
+    </header>
+
+    <div class="messenger-layout" id="messengerLayout">
+      <aside class="thread-panel" aria-label="トーク一覧">
+        <div class="thread-heading">
+          <div><h2>トーク一覧</h2><p>メッセージの相手を選択してください</p></div>
+          <button id="refreshRooms" class="button button-secondary" type="button">更新</button>
+        </div>
+        <div id="rooms" class="thread-list" aria-label="トーク一覧" aria-live="polite">
+          <div class="messenger-empty">トークを読み込んでいます…</div>
+        </div>
+      </aside>
+
+      <section class="conversation-panel" aria-label="メッセージ">
+        <div class="conversation-heading">
+          <button type="button" id="backToRooms" class="mobile-back" aria-label="トーク一覧へ戻る">‹ トーク一覧</button>
+          <div class="conversation-title-wrap">
+            <div class="eyebrow">CONVERSATION</div>
+            <h2 id="roomTitle">トークを選択してください</h2>
+            <p id="roomSubtitle">左のトーク一覧から相手を選択してください。</p>
+          </div>
+        </div>
+        <div id="messages" class="message-stream" aria-live="polite" aria-label="メッセージ履歴">
+          <div class="messenger-empty">左のトーク一覧から選択してください。</div>
+        </div>
+        <form id="sendForm" class="composer">
+          <label class="sr-only" for="messageText">メッセージ本文</label>
+          <textarea id="messageText" maxlength="4000" required placeholder="メッセージを入力してください" disabled></textarea>
+          <div class="composer-footer">
+            <span>最大4,000文字</span>
+            <button id="sendButton" class="button button-primary" type="submit" disabled>送信</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <p id="status" class="messenger-status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/messaging.js?v=20261129-corporate-proxy-dm-v1"></script>
+</body>
+</html>
